@@ -1,0 +1,9 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: matrah-frontend
+  labels:
+    app: matrah-frontend
+spec:
+  lookupPolicy:
+    local: true

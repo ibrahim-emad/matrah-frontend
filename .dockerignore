@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+.next
+out
+coverage
+test-results
+playwright-report
+blob-report
+openshift
+*.md
+!PRODUCT.md

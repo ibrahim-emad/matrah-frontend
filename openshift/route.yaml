@@ -1,0 +1,16 @@
+# Public HTTPS URL. OpenShift generates the host name unless you set spec.host.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: matrah-frontend
+  labels:
+    app: matrah-frontend
+spec:
+  to:
+    kind: Service
+    name: matrah-frontend
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

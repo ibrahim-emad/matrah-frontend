@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* MATRAH brand tokens: warm premium utility with an Egyptian hospitality feel. */
+@theme {
+  --color-navy: #123b38;
+  --color-navy-2: #1c5a52;
+  --color-navy-3: #277568;
+  --color-ivory: #f7f1e8;
+  --color-paper: #fffcf7;
+  --color-burgundy: #bd5439;
+  --color-burgundy-2: #943b2a;
+  --color-gold: #a77e36;
+  --color-gold-display: #80601e;
+
+  --color-status-green: #1f7a4d;
+  --color-status-green-bg: #e4f2ea;
+  --color-status-orange: #9a6400;
+  --color-status-orange-bg: #fbf0d8;
+  --color-status-red: #a82732;
+  --color-status-red-bg: #fae8e9;
+  --color-status-blue: #2b5f9e;
+  --color-status-blue-bg: #e8eff8;
+
+  --color-ink: #1f2b28;
+  --color-muted: #5e6c67;
+  --color-soft: #7c8882;
+  --color-line: #ddd4c7;
+  --color-surface: #eee6da;
+
+  --shadow-card: 0 1px 2px rgba(18, 59, 56, 0.06), 0 3px 10px rgba(18, 59, 56, 0.05);
+  --shadow-card-lg: 0 16px 42px rgba(18, 59, 56, 0.13);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --container-page: 1240px;
+
+  --font-sans: var(--font-alexandria), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-burgundy) 24%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* The legacy build shipped a visible keyboard focus ring as an accessibility
+     commitment; Tailwind's reset removes the UA default, so restore it here. */
+  :focus-visible {
+    outline: 2px solid var(--color-navy-3);
+    outline-offset: 2px;
+  }
+}
+
+.matrah-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(189, 84, 57, 0.11), transparent 31rem),
+    radial-gradient(circle at 88% 18%, rgba(39, 117, 104, 0.13), transparent 28rem),
+    var(--color-paper);
+}
+
+.matrah-hero::after {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(18, 59, 56, 0.12) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent 76%);
+  content: '';
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

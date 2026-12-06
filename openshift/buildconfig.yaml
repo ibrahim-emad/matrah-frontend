@@ -1,0 +1,41 @@
+# Builds the image inside OpenShift from this Git repository using the Dockerfile.
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: matrah-frontend
+  labels:
+    app: matrah-frontend
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/ibrahim-emad/matrah-frontend.git
+      ref: main
+    # The repository is private: create the secret below, then this line
+    # lets the build clone it (see README, step 2).
+    sourceSecret:
+      name: github-source
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+      # buildArgs:
+      #   - name: BASE_PATH
+      #     value: /matrah
+  output:
+    to:
+      kind: ImageStreamTag
+      name: matrah-frontend:latest
+  resources:
+    limits:
+      cpu: "2"
+      memory: 3Gi
+  runPolicy: Serial
+  successfulBuildsHistoryLimit: 3
+  failedBuildsHistoryLimit: 3
+  triggers:
+    - type: ConfigChange
+    - type: GitHub
+      github:
+        secretReference:
+          name: github-webhook
