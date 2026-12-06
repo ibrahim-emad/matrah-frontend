@@ -33,6 +33,9 @@ docker run --rm -p 8080:8080 --user 1000650000:0 matrah-frontend
 
 ## Deploy to OpenShift
 
+In the web console it takes one form: **+Add → Import from Git**, paste `https://github.com/ibrahim-emad/matrah-frontend`, choose **Deployment** and port **8080**, then **Create**. The steps below do the same from the command line with the files in `openshift/`.
+
+
 You need the `oc` CLI and a login to your cluster (`oc login --token=... --server=...`, copied from the web console: your name → **Copy login command**).
 
 **1. Create a project**
@@ -41,14 +44,7 @@ You need the `oc` CLI and a login to your cluster (`oc login --token=... --serve
 oc new-project matrah-demo
 ```
 
-**2. Let the cluster read this private repository.** Create a GitHub fine-grained token with *Contents: Read-only* on this repo, then:
-
-```bash
-oc create secret generic github-source \
-  --type=kubernetes.io/basic-auth \
-  --from-literal=username=ibrahim-emad \
-  --from-literal=password=<GITHUB_TOKEN>
-```
+**2. (Private repo only.)** This repo is public, so skip this step. If you make it private, create a read-only GitHub token and run `oc create secret generic github-source --type=kubernetes.io/basic-auth --from-literal=username=ibrahim-emad --from-literal=password=<GITHUB_TOKEN>`, then uncomment `sourceSecret` in `openshift/buildconfig.yaml`.
 
 **3. Secret for the GitHub webhook** (lets a push to `main` start a new build):
 
@@ -87,7 +83,7 @@ To build on every push automatically, add the webhook in GitHub → **Settings �
 | A fixed host name | Set `spec.host` in `openshift/route.yaml` |
 | Serve under a sub-path, e.g. `/matrah` | Uncomment `buildArgs` `BASE_PATH` in `openshift/buildconfig.yaml` |
 | More or fewer pods | `oc scale deploy/matrah-frontend --replicas=3` |
-| Make the repo public | Remove `sourceSecret` from `openshift/buildconfig.yaml` and skip step 2 |
+| Make the repo private | Create the `github-source` secret (step 2) and uncomment `sourceSecret` in `openshift/buildconfig.yaml` |
 | Cluster blocks Docker Hub images | Point the two `FROM` lines in the Dockerfile at your internal registry mirror |
 
 ### Troubleshooting

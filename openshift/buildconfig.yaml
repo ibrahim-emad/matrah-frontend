@@ -11,10 +11,10 @@ spec:
     git:
       uri: https://github.com/ibrahim-emad/matrah-frontend.git
       ref: main
-    # The repository is private: create the secret below, then this line
-    # lets the build clone it (see README, step 2).
-    sourceSecret:
-      name: github-source
+    # The repository is public, so no clone secret is needed. If you make it
+    # private, add:
+    # sourceSecret:
+    #   name: github-source
   strategy:
     type: Docker
     dockerStrategy:
